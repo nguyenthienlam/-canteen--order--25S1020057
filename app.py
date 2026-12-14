@@ -10,7 +10,20 @@ gio_hang = {}  # mã món -> số lượng trong giỏ
  
  
 def them_vao_gio(ma_mon, so_luong): 
-    pass 
+    def tim_mon(ma_mon):
+    for m in mon:
+        if m["ma"] == ma_mon:
+            return m
+    return None
+
+
+def them_vao_gio(ma_mon, so_luong):
+    if tim_mon(ma_mon) is None:
+        return False
+    gio_hang[ma_mon] = gio_hang.get(ma_mon, 0) + so_luong
+    return True
+    
+
  
  
 def xem_gio_hang(): 
